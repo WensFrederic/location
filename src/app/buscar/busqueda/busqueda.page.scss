@@ -1,0 +1,704 @@
+/*==================================================
+  VARIABLES
+==================================================*/
+
+:root{
+
+  --primary:#1976ff;
+  --secondary:#42a5f5;
+  --white:#ffffff;
+  --background:#f5f7fb;
+  --text:#263238;
+  --shadow:0 10px 25px rgba(0,0,0,.18);
+
+}
+
+/*==================================================
+  GENERAL
+==================================================*/
+
+ion-content{
+
+  --background:var(--background);
+
+}
+
+*{
+
+  margin:0;
+
+  padding:0;
+
+  box-sizing:border-box;
+
+}
+
+/*==================================================
+  MAPA
+==================================================*/
+
+.map-container{
+
+  position:relative;
+
+  width:100%;
+
+  height:62vh;
+
+  overflow:hidden;
+
+}
+
+#map{
+
+  width:100%;
+
+  height:100%;
+
+  background:#d8e4f4;
+
+}
+
+/*==================================================
+  BUSCADOR
+==================================================*/
+
+.search-container{
+
+  position:absolute;
+
+  top:18px;
+
+  left:18px;
+
+  right:18px;
+
+  z-index:1000;
+
+}
+
+.search-box{
+
+  display:flex;
+
+  align-items:center;
+
+  background:white;
+
+  border-radius:18px;
+
+  padding:6px 10px;
+
+  box-shadow:var(--shadow);
+
+}
+
+.search-icon{
+
+  font-size:22px;
+
+  color:#607d8b;
+
+  margin-right:10px;
+
+}
+
+.search-box ion-input{
+
+  flex:1;
+
+  --padding-start:10px;
+
+  color:#37474f;
+
+}
+
+.search-box ion-button{
+
+  --color:#1976ff;
+
+}
+
+/*==================================================
+  MARCADOR
+==================================================*/
+
+.current-location{
+
+  position:absolute;
+
+  left:50%;
+
+  top:50%;
+
+  transform:translate(-50%,-50%);
+
+  z-index:900;
+
+}
+
+.marker{
+
+  width:18px;
+
+  height:18px;
+
+  border-radius:50%;
+
+  background:#1976ff;
+
+  border:4px solid white;
+
+  position:relative;
+
+  z-index:5;
+
+}
+
+.pulse{
+
+  position:absolute;
+
+  width:60px;
+
+  height:60px;
+
+  border-radius:50%;
+
+  background:rgba(25,118,255,.25);
+
+  left:50%;
+
+  top:50%;
+
+  transform:translate(-50%,-50%);
+
+  animation:pulse 2s infinite;
+
+}
+
+/*==================================================
+  BOTONES FLOTANTES
+==================================================*/
+
+.floating-buttons{
+
+  position:absolute;
+
+  right:20px;
+
+  bottom:25px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:15px;
+
+  z-index:1000;
+
+}
+
+ion-fab-button{
+
+  width:56px;
+
+  height:56px;
+
+  box-shadow:var(--shadow);
+
+}
+
+.layers-btn{
+
+  --background:white;
+
+  --color:#37474f;
+
+}
+
+.gps-btn{
+
+  --background:white;
+
+  --color:#37474f;
+
+}
+
+.refresh-btn{
+
+  --background:#ff9800;
+
+  --color:white;
+
+}
+
+.share-btn{
+
+  --background:#1976ff;
+
+  --color:white;
+
+}
+
+/*==================================================
+  ANIMACIONES
+==================================================*/
+
+@keyframes pulse{
+
+  0%{
+
+    transform:translate(-50%,-50%) scale(.5);
+
+    opacity:1;
+
+  }
+
+  100%{
+
+    transform:translate(-50%,-50%) scale(2);
+
+    opacity:0;
+
+  }
+
+}
+
+/*==================================================
+  EFECTOS
+==================================================*/
+
+.search-box{
+
+  transition:.3s;
+
+}
+
+.search-box:hover{
+
+  transform:translateY(-2px);
+
+}
+
+ion-fab-button{
+
+  transition:.3s;
+
+}
+
+ion-fab-button:hover{
+
+  transform:scale(1.08);
+
+}
+
+/*==================================================
+  RESPONSIVE
+==================================================*/
+
+@media (min-width:768px){
+
+  .map-container{
+
+    height:70vh;
+
+  }
+
+  .search-container{
+
+    left:40px;
+
+    right:40px;
+
+  }
+
+}
+
+@media (min-width:1200px){
+
+  ion-content{
+
+    --padding-start:120px;
+
+    --padding-end:120px;
+
+  }
+
+  .map-container{
+
+    height:80vh;
+
+  }
+
+}
+
+/*==================================================
+  PANEL INFERIOR
+==================================================*/
+
+.bottom-sheet{
+
+  position:relative;
+
+  margin-top:-25px;
+
+  background:var(--white);
+
+  border-top-left-radius:30px;
+
+  border-top-right-radius:30px;
+
+  padding:25px 20px 40px;
+
+  box-shadow:0 -8px 25px rgba(0,0,0,.12);
+
+  z-index:20;
+
+}
+
+/*==================================================
+  INDICADOR
+==================================================*/
+
+.sheet-indicator{
+
+  width:60px;
+
+  height:6px;
+
+  background:#d6d6d6;
+
+  border-radius:20px;
+
+  margin:0 auto 20px;
+
+}
+
+/*==================================================
+  CABECERA
+==================================================*/
+
+.sheet-header{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:20px;
+
+}
+
+.sheet-header h2{
+
+  font-size:24px;
+
+  font-weight:700;
+
+  color:var(--text);
+
+}
+
+.sheet-header span{
+
+  font-size:14px;
+
+  color:#1976ff;
+
+  font-weight:600;
+
+}
+
+/*==================================================
+  LISTA
+==================================================*/
+
+ion-list{
+
+  background:transparent;
+
+  padding:0;
+
+}
+
+ion-item{
+
+  --background:transparent;
+
+  --padding-start:0;
+
+  --inner-padding-end:0;
+
+  margin-bottom:16px;
+
+}
+
+/*==================================================
+  TARJETA
+==================================================*/
+
+ion-item{
+
+  background:#ffffff;
+
+  border-radius:18px;
+
+  padding:12px;
+
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+  transition:.3s;
+
+}
+
+ion-item:hover{
+
+  transform:translateY(-3px);
+
+}
+
+/*==================================================
+  ICONO
+==================================================*/
+
+.icon{
+
+  width:55px;
+
+  height:55px;
+
+  border-radius:15px;
+
+  background:#1976ff;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  margin-right:15px;
+
+  flex-shrink:0;
+
+}
+
+.icon ion-icon{
+
+  color:white;
+
+  font-size:26px;
+
+}
+
+/*==================================================
+  TEXTO
+==================================================*/
+
+ion-label{
+
+  margin-left:10px;
+
+}
+
+ion-label h2{
+
+  font-size:18px;
+
+  font-weight:700;
+
+  color:#263238;
+
+}
+
+ion-label p{
+
+  margin-top:5px;
+
+  font-size:14px;
+
+  color:#607d8b;
+
+}
+
+ion-label small{
+
+  color:#9e9e9e;
+
+  font-size:12px;
+
+}
+
+/*==================================================
+  FLECHA
+==================================================*/
+
+ion-item ion-icon[slot="end"]{
+
+  color:#1976ff;
+
+  font-size:22px;
+
+}
+
+/*==================================================
+  FOOTER
+==================================================*/
+
+ion-footer{
+
+  box-shadow:0 -6px 20px rgba(0,0,0,.08);
+
+}
+
+ion-footer ion-toolbar{
+
+  --background:white;
+
+  --border-width:0;
+
+}
+
+/*==================================================
+  MENU INFERIOR
+==================================================*/
+
+.bottom-menu{
+
+  display:flex;
+
+  justify-content:space-around;
+
+  align-items:center;
+
+  height:70px;
+
+}
+
+.menu-item{
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  justify-content:center;
+
+  color:#90a4ae;
+
+  transition:.3s;
+
+}
+
+.menu-item ion-icon{
+
+  font-size:24px;
+
+  margin-bottom:4px;
+
+}
+
+.menu-item span{
+
+  font-size:12px;
+
+  font-weight:600;
+
+}
+
+.menu-item.active{
+
+  color:#1976ff;
+
+}
+
+.menu-item:hover{
+
+  color:#1976ff;
+
+}
+
+/*==================================================
+  SCROLL
+==================================================*/
+
+.bottom-sheet{
+
+  max-height:42vh;
+
+  overflow-y:auto;
+
+}
+
+.bottom-sheet::-webkit-scrollbar{
+
+  width:5px;
+
+}
+
+.bottom-sheet::-webkit-scrollbar-thumb{
+
+  background:#1976ff;
+
+  border-radius:10px;
+
+}
+
+/*==================================================
+  TABLET
+==================================================*/
+
+@media (min-width:768px){
+
+  .bottom-sheet{
+
+    width:80%;
+
+    margin:auto;
+
+    margin-top:-30px;
+
+  }
+
+  .sheet-header h2{
+
+    font-size:28px;
+
+  }
+
+  ion-item{
+
+    padding:18px;
+
+  }
+
+}
+
+/*==================================================
+  ESCRITORIO
+==================================================*/
+
+@media (min-width:1200px){
+
+  .bottom-sheet{
+
+    width:55%;
+
+    margin:auto;
+
+    margin-top:-35px;
+
+  }
+
+  .bottom-menu{
+
+    width:600px;
+
+    margin:auto;
+
+  }
+
+}
