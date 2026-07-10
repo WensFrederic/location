@@ -68,3 +68,805 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+
+
+codigo de mapa 
+
+async ngAfterViewInit(): Promise<void> {
+
+    await this.inicializarMapa();
+
+  }
+
+  async inicializarMapa(): Promise<void> {
+
+    try {
+
+      // Solicitar permisos
+
+      await Geolocation.requestPermissions();
+
+      // Obtener ubicación
+
+      const position = await Geolocation.getCurrentPosition({
+
+        enableHighAccuracy: true
+
+      });
+
+      const lat = position.coords.latitude;
+
+      const lon = position.coords.longitude;
+
+      // Crear mapa
+
+      this.map = L.map('map').setView([lat, lon], 16);
+
+      // OpenStreetMap
+
+      L.tileLayer(
+
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+
+        {
+
+          maxZoom: 20,
+
+          attribution:
+            '&copy; OpenStreetMap'
+
+        }
+
+      ).addTo(this.map);
+
+      // Marcador ubicación
+
+      this.marcadorActual = L.marker([lat, lon])
+
+        .addTo(this.map)
+
+        .bindPopup('Mi ubicación')
+
+        .openPopup();
+
+      // Buscar lugares
+
+      this.buscarLugares(lat, lon);
+
+    }
+
+    catch (error) {
+
+      console.error(error);
+
+    }
+
+  }
+
+  async actualizarUbicacion(): Promise<void> {
+
+  try {
+
+    const position = await Geolocation.getCurrentPosition({
+
+      enableHighAccuracy: true
+
+    });
+
+    this.latitud = position.coords.latitude;
+
+    this.longitud = position.coords.longitude;
+
+    // Mover el mapa a la nueva ubicación
+
+    this.map.flyTo(
+
+      [this.latitud, this.longitud],
+
+      16,
+
+      {
+
+        animate: true,
+
+        duration: 1.5
+
+      }
+
+    );
+
+    // Actualizar el marcador del usuario
+
+    if (this.marcadorActual) {
+
+      this.map.removeLayer(this.marcadorActual);
+
+    }
+
+    this.marcadorActual = L.marker([
+
+      this.latitud,
+
+      this.longitud
+
+    ])
+      .addTo(this.map)
+      .bindPopup('Mi ubicación actual')
+      .openPopup();
+
+    // Buscar nuevamente los lugares cercanos
+
+    this.buscarLugares(
+
+      this.latitud,
+
+      this.longitud
+
+    );
+
+  }
+
+  catch (error) {
+
+    console.error('Error al actualizar la ubicación:', error);
+
+  }
+
+}
+
+  buscarLugares(
+    lat: number,
+    lon: number
+  ): void {
+
+    this.placesService
+
+      .buscarLugares(lat, lon)
+
+      .subscribe({
+
+        next: (respuesta: any) => {
+
+          this.lugares = respuesta.elements;
+
+          this.agregarMarcadores();
+
+        },
+
+        error: (error) => {
+
+          console.error(error);
+
+        }
+
+      });
+
+  }
+
+  agregarMarcadores(): void {
+
+    this.lugares.forEach((lugar: any) => {
+
+      if (!lugar.lat || !lugar.lon) {
+
+        return;
+
+      }
+
+      const nombre =
+        lugar.tags?.name ??
+        'Lugar sin nombre';
+
+      const tipo =
+        lugar.tags?.amenity ??
+        lugar.tags?.tourism ??
+        lugar.tags?.shop ??
+        '';
+
+      L.marker([
+
+        lugar.lat,
+
+        lugar.lon
+
+      ])
+
+        .addTo(this.map)
+
+        .bindPopup(
+
+          `
+          <strong>${nombre}</strong>
+          <br>
+          ${tipo}
+          `
+        );
+
+    });
+
+  }
+
+buscarCategoria(): void {
+
+  if (!this.textoBusqueda.trim()) {
+
+    this.buscarLugares(
+      this.latitud,
+      this.longitud
+    );
+
+    return;
+
+  }
+
+  this.placesService
+
+    .buscarLugares(
+
+      this.latitud,
+
+      this.longitud,
+
+      this.textoBusqueda
+
+    )
+
+    .subscribe({
+
+      next: (respuesta: any) => {
+
+        this.lugares = respuesta.elements;
+
+        this.agregarMarcadores();
+
+      },
+
+      error: (error) => {
+
+        console.error(
+          'Error buscando lugares:',
+          error
+        );
+
+      }
+
+    });
+
+}
+
+async centrarUbicacion(): Promise<void> {
+
+    const position =
+      await Geolocation.getCurrentPosition();
+
+    const lat = position.coords.latitude;
+
+    const lon = position.coords.longitude;
+
+    this.map.flyTo(
+
+      [lat, lon],
+
+      16,
+
+      {
+
+        animate: true,
+
+        duration: 1.5
+
+      }
+
+    );
+
+  }
+
+  async compartirUbicacion(): Promise<void> {
+
+    const position =
+      await Geolocation.getCurrentPosition();
+
+    const lat = position.coords.latitude;
+
+    const lon = position.coords.longitude;
+
+    const enlace =
+
+      `https://www.google.com/maps?q=${lat},${lon}`;
+
+    await navigator.clipboard.writeText(enlace);
+
+    alert('Ubicación copiada al portapapeles');
+
+  }
+
+  limpiarMarcadores(): void {
+
+  this.marcadores.forEach(marker => {
+
+    this.map.removeLayer(marker);
+
+  });
+
+  this.marcadores = [];
+
+}
+ 
+
+
+calcularDistancia(
+
+  lat1: number,
+
+  lon1: number,
+
+  lat2: number,
+
+  lon2: number
+
+): number {
+
+  const R = 6371;
+
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+
+  const a =
+
+    Math.sin(dLat / 2) *
+
+    Math.sin(dLat / 2) +
+
+    Math.cos(lat1 * Math.PI / 180) *
+
+    Math.cos(lat2 * Math.PI / 180) *
+
+    Math.sin(dLon / 2) *
+
+    Math.sin(dLon / 2);
+
+  const c =
+
+    2 *
+
+    Math.atan2(
+
+      Math.sqrt(a),
+
+      Math.sqrt(1 - a)
+
+    );
+
+  return R * c;
+
+}
+
+irLugar(
+
+  lugar: any
+
+): void {
+
+  this.map.flyTo(
+
+    [
+
+      lugar.lat,
+
+      lugar.lon
+
+    ],
+
+    18,
+
+    {
+
+      animate: true,
+
+      duration: 1.5
+
+    }
+
+  );
+
+}
+
+
+
+html mapa 
+
+ion-content fullscreen>
+
+  <!-- ===========================
+       MAPA
+  ============================ -->
+
+  <section class="map-container">
+
+    <div id="map"></div>
+
+    <!-- Barra de búsqueda -->
+
+    <div class="search-container">
+
+      <div class="search-box">
+
+        <ion-icon
+          name="search-outline"
+          class="search-icon">
+        </ion-icon>
+
+        <ion-input
+
+          [(ngModel)]="textoBusqueda"
+
+          placeholder="Buscar restaurantes, hoteles..."
+
+          (keyup.enter)=>
+
+        </ion-input>
+
+        <ion-button
+
+          fill="clear"
+
+          (click)="">
+
+          <ion-icon
+            name="search">
+          </ion-icon>
+
+        </ion-button>
+
+      </div>
+
+    </div>
+
+    <!-- Botones flotantes -->
+
+    <div class="floating-buttons">
+
+      <ion-fab vertical="bottom" horizontal="end">
+
+        <!-- Mi ubicación -->
+
+        <ion-fab-button
+
+          class="gps-btn"
+
+          (click)=>
+
+          <ion-icon
+            name="locate-outline">
+          </ion-icon>
+
+        </ion-fab-button>
+
+        <!-- Actualizar -->
+
+        <ion-fab-button
+
+          class="refresh-btn"
+
+          (click)=>
+
+          <ion-icon
+            name="refresh-outline">
+          </ion-icon>
+
+        </ion-fab-button>
+
+        <!-- Compartir -->
+
+        <ion-fab-button
+
+          class="share-btn"
+
+          (click)=>
+
+          <ion-icon
+            name="share-social-outline">
+          </ion-icon>
+
+        </ion-fab-button>
+
+      </ion-fab>
+
+    </div>
+
+  </section>
+
+  <!-- ===========================
+       PANEL
+  ============================ -->
+
+  <section class="bottom-sheet">
+
+    <div class="sheet-indicator"></div>
+
+    <div class="sheet-header">
+
+      <h2>
+
+        Lugares cercanos
+
+      </h2>
+
+      <span>
+
+        {{ lugares.length }} resultados
+
+      </span>
+
+    </div>
+
+    <!-- Lista -->
+
+    <ion-list>
+
+      <ion-item
+
+        button
+
+        *ngFor="let lugar of lugares"
+
+        (click)=>
+
+        <div class="icon">
+
+          <ion-icon
+
+            [name]="
+            lugar.tags?.amenity=='restaurant'
+            ? 'restaurant'
+
+            : lugar.tags?.amenity=='hospital'
+            ? 'medical'
+
+            : lugar.tags?.amenity=='pharmacy'
+            ? 'medkit'
+
+            : lugar.tags?.amenity=='cafe'
+            ? 'cafe'
+
+            : lugar.tags?.tourism=='hotel'
+            ? 'bed'
+
+            : 'location'
+            ">
+
+          </ion-icon>
+
+        </div>
+
+        <ion-label>
+
+          <h2>
+
+            {{ lugar.tags?.name || 'Sin nombre' }}
+
+          </h2>
+
+          <p>
+
+            {{ lugar.tags?.amenity ||
+
+               lugar.tags?.tourism ||
+
+               lugar.tags?.shop ||
+
+               'Lugar' }}
+
+          </p>
+
+          <small>
+
+            Latitud:
+
+            {{ lugar.lat }}
+
+          </small>
+
+          <br>
+
+          <small>
+
+            Longitud:
+
+            {{ lugar.lon }}
+
+          </small>
+
+        </ion-label>
+
+        <ion-icon
+
+          slot="end"
+
+          name="chevron-forward-outline">
+
+        </ion-icon>
+
+      </ion-item>
+
+    </ion-list>
+
+  </section>
+
+</ion-content>
+
+
+
+private marcadores :L.Marker[]=[]
+  map!: L.Map;
+
+  marcadorActual!: L.Marker;
+
+  lugares: any[] = [];
+  textoBusqueda: string = '';
+
+  latitud: number = 0;
+  longitud: number = 0;
+
+  ngAfterViewInit(): void {
+
+    const exito = await this.mostrarMiUbicacion() ; 
+    if(exito){
+    this.crearMapa();
+    this.mostrarMiUbicacion
+    }
+  }
+
+
+  crearMapa(): void {
+
+    this.map = L.map('map').setView(
+
+      [18.4861, -69.9312],
+
+      13
+
+    );
+
+    L.tileLayer(
+
+      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+
+      {
+
+        attribution:
+
+        '&copy; OpenStreetMap'
+
+      }
+
+    ).addTo(this.map);
+
+  }
+
+async obtenerUbicacion(): Promise<boolean> {
+
+  try {
+
+    // Solicitar permisos
+
+    const permisos = await Geolocation.requestPermissions();
+
+    if (permisos.location !== 'granted') {
+
+      console.error('Permiso de ubicación denegado.');
+
+      return false;
+
+    }
+
+    // Obtener la ubicación actual
+
+    const posicion = await Geolocation.getCurrentPosition({
+
+      enableHighAccuracy: true,
+
+      timeout: 10000
+
+    });
+
+    // Guardar las coordenadas
+
+    this.latitud = posicion.coords.latitude;
+
+    this.longitud = posicion.coords.longitude;
+
+    console.log('Latitud:', this.latitud);
+
+    console.log('Longitud:', this.longitud);
+
+    return true;
+
+  }
+
+  catch (error) {
+
+    console.error('Error al obtener la ubicación:', error);
+
+    return false;
+
+  }
+
+}
+
+private mostrarMiUbicacion(): void {
+
+  // Si ya existe un marcador, eliminarlo
+
+  if (this.marcadorActual) {
+
+    this.map.removeLayer(this.marcadorActual);
+
+  }
+
+  // Crear un nuevo marcador
+
+  this.marcadorActual = L.marker(
+
+    [
+
+      this.latitud,
+
+      this.longitud
+
+    ]
+
+  ).addTo(this.map);
+
+  // Agregar un mensaje
+
+  this.marcadorActual.bindPopup(
+
+    '<strong>Mi ubicación actual</strong>'
+
+  );
+
+}
+ los iconos 
+addIcons({menuOutline,
+      ellipsisVertical,
+      searchOutline,
+      locateOutline,
+      refreshOutline,
+      shareSocialOutline,
+      chevronForwardOutline,
+      homeOutline,
+      bookmarkOutline,
+      personOutline,
+      search,
+      layersOutline});
+
+// las etiquetas 
+ IonContent, IonHeader, IonTitle, 
+ IonToolbar,IonIcon, IonInput,IonButton,
+ IonFab,IonLabel,IonItem, IonFooter, 
+ IonList,IonFabButton
+
+
+    IonIcon, 
+    IonInput,
+    IonButton,
+    IonFab,
+    IonList,
+    IonFabButton,
+    IonLabel,
+    IonItem,
+
+    los iconos de la app 
+
+    import { addIcons } from 'ionicons';
+import {search, locateOutline, 
+shareSocialOutline, 
+refreshOutline, layersOutline,
+restaurant,cafe,medical,bed, 
+location, chevronForwardOutline,home,
+bookmarkOutline,personOutline, 
+searchOutline, 
+menuOutline, ellipsisVertical, homeOutline } from 'ionicons/icons';

@@ -1,0 +1,590 @@
+
+/*==================================================
+  VARIABLES
+==================================================*/
+
+:root{
+
+  --primary:#1f6cf0;
+  --secondary:#4ea4ff;
+  --background:#f5f7fb;
+  --white:#ffffff;
+  --text:#2d3748;
+  --subtitle:#718096;
+  --shadow:0 12px 30px rgba(0,0,0,.12);
+
+}
+
+/*==================================================
+  GENERAL
+==================================================*/
+
+ion-content{
+
+  --background:var(--background);
+
+}
+
+*{
+
+  box-sizing:border-box;
+
+}
+
+a{
+
+  cursor:pointer;
+
+}
+
+/*==================================================
+  HEADER
+==================================================*/
+
+ion-header{
+
+  box-shadow:none;
+
+}
+
+ion-toolbar{
+
+  --background:linear-gradient(135deg,#1f6cf0,#53a4ff);
+
+  --border-width:0;
+
+  --color:white;
+
+  height:70px;
+
+}
+
+.toolbar-container{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  height:100%;
+
+  padding:0 8px;
+
+}
+
+.app-title h2{
+
+  color:white;
+
+  font-size:24px;
+
+  font-weight:700;
+
+}
+
+.menu-button ion-button,
+.notification-button ion-button{
+
+  --color:white;
+
+}
+
+/*==================================================
+ HERO
+==================================================*/
+
+.hero{
+
+  background:linear-gradient(135deg,#1f6cf0,#53a4ff);
+
+  color:white;
+
+  padding:20px 22px 70px;
+
+  border-bottom-left-radius:35px;
+
+  border-bottom-right-radius:35px;
+
+}
+
+.hero h1{
+
+  margin:0;
+
+  font-size:30px;
+
+  font-weight:700;
+
+}
+
+.hero p{
+
+  margin-top:8px;
+
+  font-size:16px;
+
+  opacity:.95;
+
+  line-height:1.5;
+
+}
+
+/*==================================================
+ SEARCH
+==================================================*/
+
+.search-section{
+
+  margin-top:-35px;
+
+  padding:0 18px;
+
+}
+
+.search-card{
+
+  display:flex;
+
+  align-items:center;
+
+  background:white;
+
+  border-radius:20px;
+
+  box-shadow:var(--shadow);
+
+  overflow:hidden;
+
+}
+
+.search-card ion-searchbar{
+
+  flex:1;
+
+  --background:transparent;
+
+  --box-shadow:none;
+
+  --placeholder-color:#7c8797;
+
+}
+
+.filter-button{
+
+  --color:#1f6cf0;
+
+  margin-right:8px;
+
+}
+
+/*==================================================
+ MAP
+==================================================*/
+
+.map-section{
+
+  position:relative;
+
+  padding:20px;
+
+}
+
+#map{
+
+  width:100%;
+
+  height:340px;
+
+  border-radius:25px;
+
+  overflow:hidden;
+
+  background:#dce7f8;
+
+  box-shadow:var(--shadow);
+
+}
+
+/*==================================================
+ CURRENT LOCATION
+==================================================*/
+
+.current-location{
+
+  position:absolute;
+
+  left:50%;
+
+  top:190px;
+
+  transform:translateX(-50%);
+
+}
+
+.dot{
+
+  width:18px;
+
+  height:18px;
+
+  border-radius:50%;
+
+  background:#1877f2;
+
+  border:4px solid white;
+
+  position:relative;
+
+  z-index:3;
+
+}
+
+.pulse{
+
+  position:absolute;
+
+  left:50%;
+
+  top:50%;
+
+  transform:translate(-50%,-50%);
+
+  width:55px;
+
+  height:55px;
+
+  border-radius:50%;
+
+  background:rgba(24,119,242,.25);
+
+  animation:pulse 2s infinite;
+
+}
+
+/*==================================================
+ FLOAT BUTTONS
+==================================================*/
+
+.floating-buttons{
+
+  position:absolute;
+
+  right:28px;
+
+  bottom:35px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:14px;
+
+}
+
+.gps-button{
+
+  --background:white;
+
+  --color:#2d3748;
+
+}
+
+.navigation-button{
+
+  --background:#1877f2;
+
+  --color:white;
+
+}
+
+ion-fab-button{
+
+  width:55px;
+
+  height:55px;
+
+  box-shadow:var(--shadow);
+
+}
+
+/*==================================================
+ PLACES
+==================================================*/
+
+.places{
+
+  background:white;
+
+  border-top-left-radius:35px;
+
+  border-top-right-radius:35px;
+
+  margin-top:-10px;
+
+  padding:25px 18px 35px;
+
+}
+
+.places-header{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:15px;
+
+}
+
+.places-header h2{
+
+  margin:0;
+
+  font-size:22px;
+
+  color:var(--text);
+
+}
+
+.places-header a{
+
+  color:#1f6cf0;
+
+  font-weight:600;
+
+}
+
+ion-list{
+
+  background:transparent;
+
+}
+
+ion-item{
+
+  --background:transparent;
+
+  --padding-start:0;
+
+  --inner-padding-end:0;
+
+  margin-bottom:15px;
+
+}
+
+.place-icon{
+
+  width:50px;
+
+  height:50px;
+
+  border-radius:14px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  color:white;
+
+  font-size:22px;
+
+  margin-right:15px;
+
+}
+
+.restaurant{
+
+  background:#ff8a00;
+
+}
+
+.cafe{
+
+  background:#8e44ad;
+
+}
+
+.hotel{
+
+  background:#1f6cf0;
+
+}
+
+.hospital{
+
+  background:#f44336;
+
+}
+
+ion-label h3{
+
+  margin:0;
+
+  font-size:17px;
+
+  font-weight:600;
+
+  color:#2d3748;
+
+}
+
+ion-label p{
+
+  margin-top:5px;
+
+  color:#718096;
+
+  font-size:14px;
+
+}
+
+.rating{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:5px;
+
+  font-weight:700;
+
+  color:#2d3748;
+
+}
+
+.rating ion-icon{
+
+  color:#ffb300;
+
+}
+
+/*==================================================
+ FOOTER
+==================================================*/
+
+ion-footer{
+
+  box-shadow:0 -5px 20px rgba(0,0,0,.08);
+
+}
+
+ion-footer ion-toolbar{
+
+  --background:white;
+
+  height:72px;
+
+}
+
+.bottom-menu{
+
+  display:flex;
+
+  justify-content:space-around;
+
+  align-items:center;
+
+  height:100%;
+
+}
+
+.menu-item{
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  font-size:12px;
+
+  color:#7b8794;
+
+}
+
+.menu-item ion-icon{
+
+  font-size:23px;
+
+  margin-bottom:5px;
+
+}
+
+.menu-item.active{
+
+  color:#1877f2;
+
+}
+
+/*==================================================
+ ANIMATION
+==================================================*/
+
+@keyframes pulse{
+
+  0%{
+
+    transform:translate(-50%,-50%) scale(.6);
+
+    opacity:1;
+
+  }
+
+  100%{
+
+    transform:translate(-50%,-50%) scale(1.8);
+
+    opacity:0;
+
+  }
+
+}
+
+/*==================================================
+ TABLET
+==================================================*/
+
+@media (min-width:768px){
+
+.hero{
+
+padding:35px 40px 90px;
+
+}
+
+.hero h1{
+
+font-size:38px;
+
+}
+
+.search-section{
+
+padding:0 35px;
+
+}
+
+#map{
+
+height:500px;
+
+}
+
+.current-location{
+
+top:260px;
+
+}
+
+.places{
+
+padding:35px;
+
+}
+
+}
+
