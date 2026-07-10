@@ -1,0 +1,352 @@
+<ion-header>
+
+  <ion-toolbar>
+
+    <div class="toolbar-container">
+
+      <div class="menu-button">
+
+        <ion-button fill="clear">
+
+          <ion-icon
+            name="menu-outline">
+          </ion-icon>
+
+        </ion-button>
+
+      </div>
+
+      <div class="app-title">
+
+        <h2>GeoExplorer</h2>
+
+      </div>
+
+      <div class="notification-button">
+
+        <ion-button fill="clear">
+
+          <ion-icon
+            name="notifications-outline">
+          </ion-icon>
+
+        </ion-button>
+
+      </div>
+
+    </div>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content fullscreen>
+
+  <!-- ========================= -->
+  <!-- HERO -->
+  <!-- ========================= -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>¡Hola, Usuario!</h1>
+
+      <p>
+        Explora lugares increíbles cerca de ti.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ========================= -->
+  <!-- BUSCADOR -->
+  <!-- ========================= -->
+
+  <section class="search-section">
+
+    <div class="search-card">
+
+      <ion-searchbar
+
+        placeholder="Buscar ubicación..."
+        show-clear-button="never">
+
+      </ion-searchbar>
+
+      <ion-button
+        fill="clear"
+        class="filter-button">
+
+        <ion-icon
+          name="options-outline">
+        </ion-icon>
+
+      </ion-button>
+
+    </div>
+
+  </section>
+
+  <!-- ========================= -->
+  <!-- MAPA -->
+  <!-- ========================= -->
+
+  <section class="map-section">
+
+    <div id="map">
+
+      <!-- Leaflet cargará aquí -->
+
+    </div>
+
+    <!-- Marcador central -->
+
+    <div class="current-location">
+
+      <div class="pulse"></div>
+
+      <div class="dot"></div>
+
+    </div>
+
+    <!-- Botones flotantes -->
+
+    <div class="floating-buttons">
+
+      <ion-fab>
+
+        <ion-fab-button
+          class="gps-button">
+
+          <ion-icon
+            name="locate-outline">
+          </ion-icon>
+
+        </ion-fab-button>
+
+      </ion-fab>
+
+      <ion-fab>
+
+        <ion-fab-button
+          class="navigation-button">
+
+          <ion-icon
+            name="navigate-outline">
+          </ion-icon>
+
+        </ion-fab-button>
+
+      </ion-fab>
+
+    </div>
+
+  </section>
+
+  <!-- ========================= -->
+  <!-- LUGARES -->
+  <!-- ========================= -->
+
+  <section class="places">
+
+    <div class="places-header">
+
+      <h2>Lugares cercanos</h2>
+
+      <a>Ver todos</a>
+
+    </div>
+
+    <ion-list>
+
+      <!-- Restaurante -->
+
+      <ion-item button>
+
+        <div class="place-icon restaurant">
+
+          <ion-icon
+            name="restaurant-outline">
+          </ion-icon>
+
+        </div>
+
+        <ion-label>
+
+          <h3>Restaurante La Terraza</h3>
+
+          <p>350 m • Restaurante</p>
+
+        </ion-label>
+
+        <div class="rating">
+
+          <span>4.5</span>
+
+          <ion-icon
+            name="star">
+          </ion-icon>
+
+        </div>
+
+      </ion-item>
+
+      <!-- Cafetería -->
+
+      <ion-item button>
+
+        <div class="place-icon cafe">
+
+          <ion-icon
+            name="cafe-outline">
+          </ion-icon>
+
+        </div>
+
+        <ion-label>
+
+          <h3>Café del Parque</h3>
+
+          <p>520 m • Cafetería</p>
+
+        </ion-label>
+
+        <div class="rating">
+
+          <span>4.3</span>
+
+          <ion-icon
+            name="star">
+          </ion-icon>
+
+        </div>
+
+      </ion-item>
+
+      <!-- Hotel -->
+
+      <ion-item button>
+
+        <div class="place-icon hotel">
+
+          <ion-icon
+            name="bed-outline">
+          </ion-icon>
+
+        </div>
+
+        <ion-label>
+
+          <h3>Hotel Mar Azul</h3>
+
+          <p>800 m • Hotel</p>
+
+        </ion-label>
+
+        <div class="rating">
+
+          <span>4.6</span>
+
+          <ion-icon
+            name="star">
+          </ion-icon>
+
+        </div>
+
+      </ion-item>
+
+      <!-- Hospital -->
+
+      <ion-item button>
+
+        <div class="place-icon hospital">
+
+          <ion-icon
+            name="medical-outline">
+          </ion-icon>
+
+        </div>
+
+        <ion-label>
+
+          <h3>Hospital Central</h3>
+
+          <p>1.2 km • Hospital</p>
+
+        </ion-label>
+
+        <div class="rating">
+
+          <span>4.2</span>
+
+          <ion-icon
+            name="star">
+          </ion-icon>
+
+        </div>
+
+      </ion-item>
+
+    </ion-list>
+
+  </section>
+
+</ion-content>
+
+<!-- ========================= -->
+<!-- BOTTOM NAVIGATION -->
+<!-- ========================= -->
+
+<ion-footer>
+
+  <ion-toolbar>
+
+    <div class="bottom-menu">
+
+      <div class="menu-item active">
+
+        <ion-icon
+          name="home">
+        </ion-icon>
+
+        <span>Inicio</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <ion-icon
+          name="search-outline">
+        </ion-icon>
+
+        <span>Explorar</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <ion-icon
+          name="bookmark-outline">
+        </ion-icon>
+
+        <span>Guardados</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <ion-icon
+          name="person-outline">
+        </ion-icon>
+
+        <span>Perfil</span>
+
+      </div>
+
+    </div>
+
+  </ion-toolbar>
+
+</ion-footer>
